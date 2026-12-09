@@ -324,7 +324,7 @@ namespace CampusAR
                 if (burbujaCo != null) StopCoroutine(burbujaCo);
                 burbujaCo = StartCoroutine(OcultarBurbuja(Mathf.Clamp(texto.Length * 0.075f, 7f, 20f)));
             }
-            VozSintetica.Hablar(texto);
+            VozSintetica.Hablar(texto, d.stationId);
         }
 
         IEnumerator OcultarBurbuja(float s)

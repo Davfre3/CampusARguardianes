@@ -64,6 +64,40 @@ namespace CampusAR
         }
 #endif
 
+        // Voz grabada opcional: Resources/Voz/<clave>_en.mp3 y <clave>_es.mp3 (clave = id de la estación, p. ej. "ingenieria").
+        // Si el archivo existe, suena ese audio; si no, habla la voz del teléfono.
+        static AudioSource fuente;
+
+        static bool ReproducirGrabada(string clave)
+        {
+            if (string.IsNullOrEmpty(clave)) return false;
+            try
+            {
+                var clip = Resources.Load<AudioClip>("Voz/" + clave + (Idioma.Ingles ? "_en" : "_es"));
+                if (clip == null) return false;
+                if (fuente == null)
+                {
+                    var g = new GameObject("VozGrabada");
+                    Object.DontDestroyOnLoad(g);
+                    fuente = g.AddComponent<AudioSource>();
+                    fuente.playOnAwake = false;
+                }
+                fuente.Stop();
+                fuente.clip = clip;
+                fuente.volume = 1f;
+                fuente.Play();
+                return true;
+            }
+            catch (System.Exception e) { Debug.LogWarning("[CampusAR] Voz grabada: " + e.Message); return false; }
+        }
+
+        public static void Hablar(string texto, string clave)
+        {
+            if (!AudioManager.Activo) return;
+            if (ReproducirGrabada(clave)) return;
+            Hablar(texto);
+        }
+
         public static void Hablar(string texto)
         {
             if (string.IsNullOrWhiteSpace(texto) || !AudioManager.Activo) return;
@@ -94,6 +128,7 @@ namespace CampusAR
 
         public static void Detener()
         {
+            if (fuente != null) fuente.Stop();
 #if UNITY_ANDROID && !UNITY_EDITOR
             pendiente = null;
             try { if (tts != null && listo) tts.Call<int>("stop"); } catch { }

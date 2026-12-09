@@ -19,7 +19,7 @@ namespace CampusAR
             {
                 if (ingles == null)
                 {
-                    try { ingles = PlayerPrefs.GetString(Pref, "es") == "en"; } catch { ingles = false; }
+                    try { ingles = PlayerPrefs.GetString(Pref, "en") == "en"; } catch { ingles = true; }
                 }
                 return ingles.Value;
             }

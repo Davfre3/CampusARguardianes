@@ -1,0 +1,7 @@
+Voz grabada (opcional). Pon aqui un audio por estacion e idioma:
+  admin_en.mp3   admin_es.mp3
+  ingenieria_en.mp3   ingenieria_es.mp3
+  economia_en.mp3   economia_es.mp3
+  ciencias_en.mp3   ciencias_es.mp3
+Si el archivo existe, la mascota lo reproduce al tocar Info; si no, usa la voz del telefono.
+El texto a decir esta en el asset de cada estacion (infoCorta) y su version en ingles en Scripts/Idioma.cs.
