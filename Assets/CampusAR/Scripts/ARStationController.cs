@@ -61,11 +61,13 @@ namespace CampusAR
             app.OnVuforiaInitialized += AlInicializar;
             app.OnVuforiaStarted += CrearTargets;
             if (flow != null) { flow.PanelCambiado += Reevaluar; flow.PanelCambiado += AlVolverAlEscaner; }
+            Idioma.Cambio += CerrarBurbuja;
             if (app.IsRunning) CrearTargets();
         }
 
         void OnDisable()
         {
+            Idioma.Cambio -= CerrarBurbuja;
             var app = VuforiaApplication.Instance;
             if (app != null) { app.OnVuforiaInitialized -= AlInicializar; app.OnVuforiaStarted -= CrearTargets; }
             if (flow != null) { flow.PanelCambiado -= Reevaluar; flow.PanelCambiado -= AlVolverAlEscaner; }
@@ -313,7 +315,7 @@ namespace CampusAR
             var fx = FxActual();
             if (actual == null || fx == null) return;
             var d = actual.def;
-            string texto = !string.IsNullOrWhiteSpace(d.infoCorta) ? d.infoCorta : d.mensajePersonalidad;
+            string texto = Idioma.Tr(!string.IsNullOrWhiteSpace(d.infoCorta) ? d.infoCorta : d.mensajePersonalidad);   // burbuja y voz en el idioma elegido
             fx.Saltar();
             if (burbuja != null && burbujaTexto != null)
             {
