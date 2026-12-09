@@ -633,7 +633,7 @@ namespace CampusAR.EditorTools
             }
 
             var t = Txt(p, "Titulo", "CAMPUS AR\nGUARDIANS", 104, Color.white, TextAlignmentOptions.Center, true);
-            t.gameObject.AddComponent<LayoutElement>().minHeight = 270;
+            t.gameObject.AddComponent<LayoutElement>().minHeight = 230;
             var s = Txt(p, "Subtitulo", "Cuatro mascotas. Una facultad cada una.", 42, new Color(0.85f, 0.88f, 0.95f), TextAlignmentOptions.Center);
             s.gameObject.AddComponent<LayoutElement>().minHeight = 70;
 
@@ -653,9 +653,10 @@ namespace CampusAR.EditorTools
             }
 
             var negroBorde = Color.white;
-            Al(BtnPlaca(p, "BtnExplorar", "EXPLORAR EN AR", amarillo, new Color(0.05f, 0.05f, 0.05f), negroBorde, azul, 150, 52), flow.IrAExploracion);
-            Al(BtnPlaca(p, "BtnRecorrido", "MI RECORRIDO", Color.white, new Color(0.05f, 0.05f, 0.05f), negroBorde, verde, 130, 46), flow.AbrirRecorrido);
-            Al(BtnPlaca(p, "BtnAyuda", "AYUDA", Color.white, new Color(0.05f, 0.05f, 0.05f), negroBorde, rojo, 130, 46), flow.AbrirAyuda);
+            Al(BtnPlaca(p, "BtnExplorar", "EXPLORAR EN AR", amarillo, new Color(0.05f, 0.05f, 0.05f), negroBorde, azul, 140, 52), flow.IrAExploracion);
+            Al(BtnPlaca(p, "BtnRecorrido", "MI RECORRIDO", Color.white, new Color(0.05f, 0.05f, 0.05f), negroBorde, verde, 110, 46), flow.AbrirRecorrido);
+            Al(BtnPlaca(p, "BtnAyuda", "AYUDA", Color.white, new Color(0.05f, 0.05f, 0.05f), negroBorde, rojo, 110, 46), flow.AbrirAyuda);
+            Al(BtnPlaca(p, "BtnIdioma", "ENGLISH", Color.white, new Color(0.05f, 0.05f, 0.05f), negroBorde, azul, 100, 42), flow.AlternarIdioma);
             return p.gameObject;
         }
 
@@ -676,6 +677,7 @@ namespace CampusAR.EditorTools
             Al(Btn(fila, "BtnRecorrido", "Mi recorrido", BotonSec, 130, 34), flow.AbrirRecorrido);
             Al(Btn(fila, "BtnAyuda", "Ayuda", BotonSec, 130, 34), flow.AbrirAyuda);
             Al(Btn(fila, "BtnSonido", "Sonido", BotonSec, 130, 34), flow.AlternarSonido);
+            Al(Btn(fila, "BtnIdioma", "English", BotonSec, 130, 34), flow.AlternarIdioma);
             var estado = Txt(barra, "Estado", "Buscando…", 38, Texto, TextAlignmentOptions.Center, true);
             Anclar((RectTransform)estado.transform, new Vector2(0, 0), new Vector2(1, 0), new Vector2(0.5f, 0), new Vector2(0, 12), new Vector2(-48, 190));
 

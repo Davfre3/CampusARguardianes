@@ -2,7 +2,7 @@ using UnityEngine;
 
 namespace CampusAR
 {
-    // Voz del teléfono (Android TextToSpeech) en español. No necesita archivos de audio ni internet.
+    // Voz del teléfono (Android TextToSpeech) en español o inglés según el idioma de la app. No necesita archivos de audio ni internet.
     // En el Editor no suena: solo se escribe en la consola.
     public static class VozSintetica
     {
@@ -19,21 +19,28 @@ namespace CampusAR
                 if (estado != 0) { iniciando = false; return; }
                 try
                 {
-                    string[][] idiomas = { new[] { "es", "PE" }, new[] { "es", "MX" }, new[] { "es", "ES" }, new[] { "es", "" } };
-                    foreach (var l in idiomas)
-                    {
-                        using (var loc = new AndroidJavaObject("java.util.Locale", l[0], l[1]))
-                        {
-                            int r = tts.Call<int>("setLanguage", loc);
-                            if (r >= 0) break;       // -1 y -2 = idioma no disponible
-                        }
-                    }
+                    AplicarIdioma();
                     tts.Call<int>("setSpeechRate", 0.95f);
                     listo = true;
                 }
                 catch (System.Exception e) { Debug.LogWarning("[CampusAR] Voz: " + e.Message); }
                 iniciando = false;
                 if (!string.IsNullOrEmpty(pendiente)) { var p = pendiente; pendiente = null; Hablar(p); }
+            }
+        }
+
+        static void AplicarIdioma()
+        {
+            string[][] idiomas = Idioma.Ingles
+                ? new[] { new[] { "en", "US" }, new[] { "en", "GB" }, new[] { "en", "" } }
+                : new[] { new[] { "es", "PE" }, new[] { "es", "MX" }, new[] { "es", "ES" }, new[] { "es", "" } };
+            foreach (var l in idiomas)
+            {
+                using (var loc = new AndroidJavaObject("java.util.Locale", l[0], l[1]))
+                {
+                    int r = tts.Call<int>("setLanguage", loc);
+                    if (r >= 0) break;       // -1 y -2 = idioma no disponible
+                }
             }
         }
 
@@ -60,9 +67,10 @@ namespace CampusAR
         public static void Hablar(string texto)
         {
             if (string.IsNullOrWhiteSpace(texto) || !AudioManager.Activo) return;
+            texto = Idioma.Tr(texto);
 #if UNITY_ANDROID && !UNITY_EDITOR
             if (tts == null || !listo) { pendiente = texto; Iniciar(); return; }
-            try { tts.Call<int>("speak", texto, 0, null, "campusar"); }   // 0 = QUEUE_FLUSH
+            try { AplicarIdioma(); tts.Call<int>("speak", texto, 0, null, "campusar"); }   // 0 = QUEUE_FLUSH
             catch (System.Exception e) { Debug.LogWarning("[CampusAR] Voz: " + e.Message); }
 #elif UNITY_EDITOR_WIN
             Debug.Log("[CampusAR] (voz) " + texto);
@@ -71,7 +79,7 @@ namespace CampusAR
                 if (proc != null && !proc.HasExited) proc.Kill();
                 string t = texto.Replace("'", " ").Replace("\"", " ").Replace("\n", " ");
                 string cmd = "Add-Type -AssemblyName System.Speech; $s=New-Object System.Speech.Synthesis.SpeechSynthesizer; " +
-                    "foreach($v in $s.GetInstalledVoices()){ if($v.VoiceInfo.Culture.Name -like 'es*'){ $s.SelectVoice($v.VoiceInfo.Name); break } }; $s.Speak('" + t + "')";
+                    "foreach($v in $s.GetInstalledVoices()){ if($v.VoiceInfo.Culture.Name -like '" + (Idioma.Ingles ? "en" : "es") + "*'){ $s.SelectVoice($v.VoiceInfo.Name); break } }; $s.Speak('" + t + "')";
                 var psi = new System.Diagnostics.ProcessStartInfo("powershell", "-NoProfile -WindowStyle Hidden -Command \"" + cmd + "\"") { CreateNoWindow = true, UseShellExecute = false };
                 proc = System.Diagnostics.Process.Start(psi);
             }

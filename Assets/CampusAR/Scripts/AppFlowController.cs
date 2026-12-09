@@ -148,6 +148,12 @@ namespace CampusAR
             CargarAR();
         }
 
+        public void AlternarIdioma()
+        {
+            Idioma.Alternar();
+            MostrarAviso(Idioma.Ingles ? "Language: English" : "Idioma: español", 2f);
+        }
+
         public void AbrirAyuda() { Mostrar(panelAyuda); }
         public void AbrirFacultades() { Mostrar(panelFacultades); }
 
